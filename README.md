@@ -42,3 +42,12 @@ git push
 ## Prototype limits
 
 This form is front-end only. It does not save form responses, send them to a server, or upload selected documents. The file picker is for demonstration. Do not enter real investor, identity, banking, or document data.
+
+## Optional classification path search
+
+The “Need help?” panel can include an optional search that suggests matching paths through the L1–L5 classification. Its code and styling are kept separate from the core form:
+
+- `help-search.js` builds the searchable path suggestions and adds the search controls to the existing help panel.
+- `help-search.css` styles the optional search and its results.
+
+The feature reads the existing taxonomy in `app.js`; the original help text and form behavior remain in place. To remove the search later, remove the `help-search.css` stylesheet link from the `<head>` and the `help-search.js` script tag near the end of `index.html`. The original “Need help?” panel will remain. The search index contains taxonomy terms, aliases, and a small set of illustrative entity names; it is not a directory of every company.
